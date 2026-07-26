@@ -1,4 +1,5 @@
 #include "cpu.h"
+#include "../bus.h"
 
 cpu6502::cpu6502(Bus* bus) : bus(bus) {
     A = 0x0;

@@ -1,8 +1,10 @@
-#ifndef CPU
-#define CPU
+#ifndef CPU_H
+#define CPU_H
 
+
+#include "../bus.h"
 #include <stdint.h>
-
+class Bus; // Forward declaration of the Bus class
 
 enum class opcode : uint8_t {
     // --- Load Accumulator (LDA) ---
@@ -245,23 +247,25 @@ class cpu6502{
 
 
 
+        //temprarely not private ;
 
-    private:
         uint8_t A, X, Y; // Accumulator, X and Y registers
         uint8_t SP, P; // Stack Pointer and Processor Status Register
         uint16_t PC; // Program Counter
+
+        opcode currentOpcode; // Current opcode being executed
+
+    private:
         uint8_t fetched_opcode;
         uint16_t temp_address;
         Bus* bus; // Pointer to the Bus class
-        opcode currentOpcode; // Current opcode being executed
-
-
-
-        uint8_t readPC();
+        
         //P registor 
+        uint8_t readPC();
+        
         void set_Flag(uint8_t flag, bool value); //checks if the conditon is true or false and sets the flag accordingly
         bool get_Flag(uint8_t flag);
-}
+};
 
 
 #endif
